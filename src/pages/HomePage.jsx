@@ -3,6 +3,7 @@ import { getPosts } from "../services/api/post.api.js"
 import PostCard from "../components/PostCard/PostCard"
 import PostCreate from "../components/PostCreate/PostCreate"
 import useCurrentUser from "../hooks/useCurrentUser.js"
+import Sidebar from "../components/Sidebar/Sidebar.jsx"
 import './HomePage.css'
 
 const HomePage = () => {
@@ -24,6 +25,7 @@ const HomePage = () => {
 
   return (
     <div className="home-page">
+      <Sidebar currentUser={currentUser} />
       <PostCreate onPostSuccess={fetchPosts} currentUser={currentUser} />
       {posts.map((post) => (
         <PostCard key={post._id} post={post} currentUser={currentUser} />
