@@ -14,7 +14,7 @@ const Sidebar = () => {
       <div className="sidebar-item" onClick={() => navigate("/")}>
         <RiHome5Line />
       </div>
-      <div className="sidebar-item" onClick={() => navigate("/friends")}>
+      <div className="sidebar-item" onClick={() => navigate("/friend")}>
         <TbFriends />
       </div>
       <div className="sidebar-item" onClick={() => navigate("/search")}>

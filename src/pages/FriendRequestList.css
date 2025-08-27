@@ -1,0 +1,195 @@
+.friend-requests-container {
+  max-width: 600px;
+  margin: 32px auto 0;;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.friend-requests-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 24px;
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.friend-requests-loading,
+.friend-requests-error {
+  text-align: center;
+  padding: 32px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+.friend-requests-loading {
+  background: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.friend-requests-error {
+  background: #fed7d7;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+.friend-requests-empty {
+  text-align: center;
+  padding: 48px 24px;
+  background: #f7fafc;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e0;
+}
+
+.friend-requests-empty p {
+  color: #718096;
+  font-size: 16px;
+  margin: 0;
+}
+
+.friend-requests-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.friend-request-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.friend-request-item:hover {
+  background: #ffffff;
+  border-color: #cbd5e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.friend-request-item:last-child {
+  margin-bottom: 0;
+}
+
+.friend-request-user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.friend-request-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+  border: 2px solid #e2e8f0;
+  transition: border-color 0.2s ease-in-out;
+}
+
+
+.friend-request-user-details {
+  flex: 1;
+}
+
+.friend-request-username {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.friend-request-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-request-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: 80px;
+}
+
+.friend-request-accept {
+  background: #48bb78;
+  color: white;
+}
+
+.friend-request-accept:hover {
+  background: #38a169;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
+}
+
+.friend-request-reject {
+  background: #ed8936;
+  color: white;
+}
+
+.friend-request-reject:hover {
+  background: #dd6b20;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(237, 137, 54, 0.3);
+}
+
+.friend-request-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .friend-requests-container {
+    margin: 16px;
+    padding: 16px;
+  }
+  
+  .friend-request-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .friend-request-user-info {
+    width: 100%;
+  }
+  
+  .friend-request-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .friend-request-btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .friend-requests-title {
+    font-size: 20px;
+  }
+  
+  .friend-request-actions {
+    flex-direction: column;
+  }
+  
+  .friend-request-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
