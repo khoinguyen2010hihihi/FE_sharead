@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { getMe } from '../services/api/user.api.js'
 import { AuthContext } from './AuthContext.jsx'
 
@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
       const user = await getMe()
       setCurrentUser(user)
     } catch (err) {
-      console.log(err)
+      console.error(err)
       setCurrentUser(null)
     } finally {
       setLoading(false)
@@ -20,6 +20,34 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     fetchUser()
+  }, [])
+
+  useEffect(() => {
+    let mounted = true
+    const onLogin = async () => {
+      try {
+        if (!mounted) return
+        setLoading(true)
+        const user = await getMe()
+        if (mounted) setCurrentUser(user)
+      } catch (err) {
+        console.error('refresh user after login failed', err)
+        if (mounted) setCurrentUser(null)
+      } finally {
+        if (mounted) setLoading(false)
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('justLoggedIn', onLogin)
+    }
+
+    return () => {
+      mounted = false
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('justLoggedIn', onLogin)
+      }
+    }
   }, [])
 
   return (

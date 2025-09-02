@@ -66,3 +66,51 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* ---------- QUICK FIX: tránh sidebar che search ---------- */
+
+/* chỉnh đúng width sidebar thật sự (thử 64 / 72 / 80 nếu không chắc) */
+:root {
+  --sidebar-width: 72px;
+  --page-padding-top: 20px;
+}
+
+/* đảm bảo phần content chính nhường chỗ cho sidebar */
+.main-content, .page-wrapper, .content {
+  box-sizing: border-box;
+  padding-left: var(--sidebar-width);
+  padding-top: var(--page-padding-top);
+  min-height: 100vh;
+}
+
+/* container chứa search: giới hạn chiều rộng và căn giữa */
+.search-container, .search-area {
+  max-width: 1100px;
+  margin: 24px auto;         /* căn giữa, auto từ 2 bên */
+  padding: 0 16px;
+  position: relative;
+  z-index: 10;               /* đặt cao hơn sidebar nếu cần */
+}
+
+/* style input */
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0.85);
+  background: #fff;
+  color: #111;
+}
+
+/* nếu sidebar z-index quá cao, giảm nó */
+.sidebar {
+  z-index: 2; /* nếu trước đó là 999, đặt lại nhỏ hơn 10 */
+}
+
+/* responsive: ở mobile không cần padding-left */
+@media (max-width: 768px) {
+  :root { --sidebar-width: 0px; }
+  .main-content, .page-wrapper, .content { padding-left: 0; }
+  .search-container { margin: 12px; }
+}

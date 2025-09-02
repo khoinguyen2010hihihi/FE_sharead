@@ -1,0 +1,95 @@
+/* ========== Trang Cá Nhân (Me Page) ========== */
+
+/* Toàn trang */
+.me-page {
+    padding: 20px;
+    background: #f5f5f5;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  
+  /* Header chứa ảnh cover + avatar */
+  .profile-header {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #007bff, #6c63ff);
+    border-radius: 12px;
+    margin-bottom: 80px; /* tạo chỗ trống cho avatar */
+  }
+  
+  /* Avatar người dùng */
+  .profile-avatar {
+    position: absolute;
+    bottom: -60px; /* avatar nổi 1 phần */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+    z-index: 2;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  /* Nội dung dưới avatar */
+  .profile-content {
+    margin-top: 60px; /* đẩy phần nội dung xuống */
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  
+  /* Tiêu đề */
+  .profile-content h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  
+  /* Danh sách bài viết/bình luận */
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  /* Bài viết */
+  .post-item {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #eee;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  
+  /* Bình luận */
+  .comment-section {
+    margin-top: 12px;
+  }
+  
+  .comment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .comment-item img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .comment-content {
+    background: #f1f1f1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 80%;
+  }
+  

@@ -1,24 +1,28 @@
-import React, { useState } from 'react';
-import './RegisterPage.css';
-import { useNavigate } from 'react-router-dom';
-import { register } from '../services/api/auth.api.js';
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import './RegisterPage.css'
+import { register } from '../services/api/auth.api.js'
 
 function RegisterPage() {
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
+    setLoading(true)
     try {
-      await register({ email, username, password });
-      navigate('/login');
+      await register({ email, username, password })
+      navigate('/login')
     } catch (err) {
-      setError(err.message || 'Register failed');
+      setError(err.message || 'Register failed')
+    } finally {
+      setLoading(false)
     }
-  };
+  }
 
   return (
     <div className="register-container">
@@ -51,7 +55,7 @@ function RegisterPage() {
               required
             />
           </div>
-          
+
           <div className="input-group">
             <label htmlFor="password" className="input-label">Password</label>
             <input
@@ -64,15 +68,22 @@ function RegisterPage() {
               required
             />
           </div>
-          
-          <button type="submit" className="register-button">
-            Register
-          </button>
+
+          <div className="actions-row">
+            <button type="submit" className="register-button" disabled={loading}>
+              {loading ? 'Đang tạo...' : 'Register'}
+            </button>
+
+            <Link to="/login" className="btn-outline switch-btn">
+              Đăng nhập
+            </Link>
+          </div>
         </form>
       </div>
-      <img className='register__img' src="../../public/register_img.jpg" alt="" />
+
+      <img className="register__img" src="/register_img.jpg" alt="register illustration" />
     </div>
-  );
+  )
 }
 
-export default RegisterPage;
+export default RegisterPage

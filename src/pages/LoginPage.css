@@ -1,42 +1,53 @@
+/* Container: ảnh và form nằm cạnh nhau, không gap */
 .login-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;    /* canh từ trên xuống thay vì giữa màn hình */
   min-height: 100vh;
   background: linear-gradient(135deg, #e68905 0%, #fbff25 100%);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  padding-top: 60px;          /* khoảng cách từ trên xuống */
+  box-sizing: border-box;
+  gap: 0;                     /* sát nhau như bạn yêu cầu */
+}
+
+/* Card sizes: cả 2 sẽ có cùng chiều cao, sát nhau, bo góc ngoài */
+.login__img {
+  flex: 1 1 520px;
+  max-width: 520px;
+  height: 580px;
+  object-fit: cover;
+  border-radius: 12px 0 0 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  display: block;
 }
 
 .login-form {
+  flex: 1 1 520px;
+  max-width: 520px;
+  height: 580px;
   background: white;
   padding: 2.5rem;
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-radius: 0 12px 12px 0;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-  width: 250px;
-  height: 500px;
-  max-width: 1000px;
-  /* margin: 1rem 0 1rem 1rem; */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
-.login__img {
-  width: 500px;
-  height: 580px;
-  object-fit: cover;
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
-}
-
+/* Nội dung trong form */
 .login-title {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   color: #333;
-  font-size: 1.8rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
 }
 
 .input-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .input-label {
@@ -67,9 +78,18 @@
   color: #aaa;
 }
 
+/* actions row sẽ nằm gần đáy giống thiết kế ban đầu */
+.actions-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: auto; /* đẩy xuống dưới */
+  flex-wrap: wrap;
+}
+
 .login-button {
-  width: 100%;
-  padding: 0.875rem;
+  padding: 0.875rem 16px;
   background: linear-gradient(135deg, #fffb09 0%, #ff6804 100%);
   color: white;
   border: none;
@@ -78,26 +98,61 @@
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  margin-top: 100px;
+  box-shadow: 0 8px 25px rgba(169, 244, 8, 0.12);
 }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 12px;
+  background: transparent;
+  color: #3730a3;
+  border: 1px solid rgba(55,48,163,0.12);
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.switch-btn { margin-left: 6px; }
 
 .login-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgb(169, 244, 8);
+  box-shadow: 0 10px 30px rgba(255, 104, 4, 0.14);
 }
+.btn-outline:hover { background: rgba(55,48,163,0.04); }
 
-.login-button:active {
-  transform: translateY(0);
-}
+/* Responsive: khi màn hình nhỏ, xếp chồng, ảnh trên hoặc dưới tùy mong muốn */
+@media (max-width: 880px) {
+  .login-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
 
-/* Responsive design */
-@media (max-width: 480px) {
+  .login__img {
+    width: 100%;
+    height: 220px;
+    max-height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
   .login-form {
-    padding: 2rem;
-    margin: 0.5rem;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    border-radius: 12px;
+    padding: 20px;
   }
-  
-  .login-title {
-    font-size: 1.6rem;
-  }
+
+  .actions-row { justify-content: center; margin-top: 16px; }
+}
+
+/* Nếu viewport rất thấp, giảm cao ảnh để không tràn */
+@media (max-height: 640px) {
+  .login__img,
+  .login-form { height: 520px; }
 }
